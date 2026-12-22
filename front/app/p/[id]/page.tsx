@@ -90,11 +90,12 @@ const dateFormatter = (value?: string | null) => {
   }
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Params;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<Params>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const product = await fetchProductById(params.id);
   if (!product) {
     return {
@@ -138,11 +139,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductDeepLinkPage({
-  params,
-}: {
-  params: Params;
-}) {
+export default async function ProductDeepLinkPage(
+  props: {
+    params: Promise<Params>;
+  }
+) {
+  const params = await props.params;
   const product = await fetchProductById(params.id);
   if (!product) {
     notFound();
